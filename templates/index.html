@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Länkbytare</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #444;
+            font-size: 14px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: 'Courier New', monospace;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .swap-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            flex: 1;
+        }
+
+        .swap-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .copy-btn {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .copy-btn:hover {
+            background: #45a049;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .result h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .url-display {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            word-break: break-all;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <script>
+        function copyToClipboard() {
+            const urlDisplay = document.querySelector('.url-display');
+            if (urlDisplay) {
+                navigator.clipboard.writeText(urlDisplay.textContent).then(function() {
+                    const btn = document.querySelector('.copy-btn');
+                    const originalText = btn.textContent;
+                    btn.textContent = 'Kopierad!';
+                    btn.style.background = '#45a049';
+                    setTimeout(function() {
+                        btn.textContent = originalText;
+                        btn.style.background = '#4CAF50';
+                    }, 2000);
+                }).catch(function(err) {
+                    alert('Kunde inte kopiera: ' + err);
+                });
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Alstra Energy Länkbytare</h1>
+        <p class="subtitle">Ersätt <code>_solkompaniet_se</code> med <code>_alstraenergy_se</code> i dina SharePoint-länkar</p>
+
+        <form method="POST" action="/swap">
+            <label for="url">Klistra in din SharePoint-länk:</label>
+            <textarea name="url" id="url" placeholder="https://solkompaniet365-my.sharepoint.com/:x:/r/personal/josefine_almrin_solkompaniet_se/_layouts/15/Doc.aspx...">{{.Input}}</textarea>
+            <div class="button-group">
+                <button type="submit" class="swap-btn">Byt Länk</button>
+            </div>
+        </form>
+
+        {{if .Result}}
+            <div class="result">
+                <h2>✅ Korrigerad Länk:</h2>
+                <div class="url-display" id="resultUrl">{{.Result}}</div>
+                <button onclick="copyToClipboard()" class="copy-btn">📋 Kopiera till Urklipp</button>
+                <div class="success">
+                    Din länk har uppdaterats! Klicka på "Kopiera till Urklipp" för att kopiera den.
+                </div>
+            </div>
+        {{end}}
+
+        {{if .Error}}
+            <div class="error">
+                <strong>Fel:</strong> {{.Error}}
+            </div>
+        {{end}}
+
+        {{if not .Result}}
+            <div class="info">
+                <strong>Exempel:</strong><br>
+                Original: <code>josefine_almrin_solkompaniet_se</code><br>
+                Korrigerad: <code>josefine_almrin_alstraenergy_se</code>
+            </div>
+        {{end}}
+    </div>
+</body>
+</html>
