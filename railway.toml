@@ -1,0 +1,12 @@
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+startCommand = "./link-swapper"
+healthcheckPath = "/"
+healthcheckTimeout = 30
+
+[env]
+PORT = "8080"
+HOST = "0.0.0.0"

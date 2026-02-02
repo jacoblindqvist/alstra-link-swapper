@@ -13,7 +13,16 @@ A simple Go web service that replaces `_solkompaniet_se` with `_alstraenergy_se`
 
 ## Quick Start
 
-### Option 1: Using Docker Compose (Recommended)
+### Option 1: Railway (Recommended for Cloud)
+
+1. Push this repository to GitHub
+2. Create a new project on Railway.app
+3. Click "Deploy from GitHub repo"
+4. Railway will auto-detect the Dockerfile and deploy
+
+The service will be accessible at the Railway-generated URL.
+
+### Option 2: Using Docker Compose
 
 ```bash
 docker-compose up -d
@@ -21,7 +30,7 @@ docker-compose up -d
 
 Access at: http://localhost:8080
 
-### Option 2: Using Docker
+### Option 3: Using Docker
 
 ```bash
 docker build -t link-swapper .
@@ -30,7 +39,7 @@ docker run -d -p 8080:8080 --name link-swapper link-swapper
 
 Access at: http://localhost:8080
 
-### Option 3: Running Locally
+### Option 4: Running Locally
 
 ```bash
 go run main.go
@@ -59,11 +68,19 @@ https://solkompaniet365-my.sharepoint.com/:x:/r/personal/josefine_almrin_alstrae
 
 ## Configuration
 
-The service runs on port 8080 by default. You can change this using the `PORT` environment variable:
+The service runs on port 8080 by default. You can configure using environment variables:
 
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `PORT` | `8080` | Port to listen on |
+| `HOST` | `0.0.0.0` | Host to bind to |
+
+**Example:**
 ```bash
-docker run -d -p 3000:8080 -e PORT=8080 link-swapper
+docker run -d -p 3000:8080 -e HOST=0.0.0.0 -e PORT=8080 link-swapper
 ```
+
+**Railway:** These variables are automatically configured via `railway.toml`.
 
 ## Building from Source
 
